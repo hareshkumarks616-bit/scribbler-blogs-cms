@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/head :: head}"></head>
 
 <body class="sub_page bg-light">
@@ -19,10 +20,10 @@
         </div>
 
         <div style="margin-top: -60px; position: relative; z-index: 2;">
-        <img th:if="${account.photo != null}"
-            th:src="${#strings.startsWith(account.photo, 'http')} ? ${account.photo} : @{'/images/profiles/' +${account.photo}}"
-            alt="Avatar" class="rounded-circle shadow"
-            style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #ffffff; background: #fff;">
+          <img th:if="${account.photo != null}"
+               th:src="${#strings.startsWith(account.photo, 'http')} ? ${account.photo} : @{'/images/profiles/' +${account.photo}}"
+               alt="Avatar" class="rounded-circle shadow"
+               style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #ffffff; background: #fff;">
 
           <th:block th:unless="${account.photo != null}">
 

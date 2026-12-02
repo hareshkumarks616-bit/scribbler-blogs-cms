@@ -107,6 +107,12 @@
 			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
 		</dependency>
 
+		<dependency>
+			<groupId>org.thymeleaf.extras</groupId>
+			<artifactId>thymeleaf-extras-java8time</artifactId>
+			<version>3.0.4.RELEASE</version>
+		</dependency>
+		
 		<!-- PostgreSQL Driver (Production) -->
 		<dependency>
 			<groupId>org.postgresql</groupId>
@@ -114,18 +120,13 @@
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- AWS SDK v2 for S3-Compatible Cloud Storage (Supabase Storage) -->
+		<!-- AWS SDK v2 S3 (For S3-compatible Supabase Storage) -->
 		<dependency>
 			<groupId>software.amazon.awssdk</groupId>
 			<artifactId>s3</artifactId>
 			<version>2.29.45</version>
 		</dependency>
-		
-		<dependency>
-			<groupId>org.thymeleaf.extras</groupId>
-			<artifactId>thymeleaf-extras-java8time</artifactId>
-			<version>3.0.4.RELEASE</version>
-		</dependency>
+
 		<!-- Source:
 		https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-validation -->
 		<dependency>
