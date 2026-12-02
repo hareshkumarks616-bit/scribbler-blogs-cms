@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head}"></head>
+
+<style>
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  .animated-card {
+    opacity: 0;
+    animation: floatUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.5s; }
+  .delay-4 { animation-delay: 0.7s; }
+  .delay-5 { animation-delay: 0.9s; }
+</style>
+
+<body class="sub_page bg-light">
+
+  <div class="hero_area">
+    <div class="bg-box" style="height: 80px;">
+      <img th:src="@{/images/nav-bg-1.jpg}" alt="">
+    </div>
+    <header th:replace="~{fragments/header :: header}"></header>
+  </div>
+
+  <section class="about_section py-5 mt-4 bg-light">
+    <div class="container" style="max-width: 1200px;">
+      
+      <div class="text-center mb-5 animated-card delay-1">
+        <h2 class="font-weight-bold color-about" style="font-size: 2.5rem;">About Scribbler</h2>
+        <p class="text-muted" style="font-size: 1.1rem;">
+          Created and maintained by <strong>Hareshkumar K.S.</strong> <br>
+          A space for developers to share knowledge, publish findings, and explore technology.
+        </p>
+      </div>
+
+      <div class="row">
+        
+        <div class="col-lg-8 mb-4">
+          
+          <div class="fancy-card animated-card delay-2 mb-4 p-4">
+            <h4 class="font-weight-bold mb-3 pb-2 border-bottom color-profile">Developer Profile</h4>
+            <p class="text-muted" style="line-height: 1.8;">
+              I am a motivated final-year Electronics and Communication Engineering (ECE) student at Ramco Institute of Technology. I have a strong foundation in C, C++, Java, Data Structures, Algorithms, and Object-Oriented Programming.
+            </p>
+            <p class="text-muted" style="line-height: 1.8;">
+              Currently, I am seeking entry-level IT and core software development roles where I can apply my problem-solving skills, analytical thinking, and adaptability in a professional setting.
+            </p>
+          </div>
+
+          <div class="fancy-card animated-card delay-3 p-4">
+            <h4 class="font-weight-bold mb-4 pb-2 border-bottom color-exp">Experience & Research</h4>
+            
+            <div class="mb-4">
+              <h6 class="font-weight-bold mb-1">5G Network Performance Analysis</h6>
+              <small class="text-muted d-block mb-2"><i class="fa fa-calendar mr-1"></i> ICFACT-2026 International Conference</small>
+              <p class="text-muted small mb-2">Simulated 5G and LTE networks on Ubuntu using NS-3 to analyze key metrics like latency, throughput, and packet loss.</p>
+              <a href="https://doi.org/10.1109/ICFACT66887.2026.11518205" target="_blank" class="small font-weight-bold text-primary" style="color: #00d2ff !important;">
+                <i class="fa fa-external-link mr-1"></i> View IEEE Xplore Publication
+              </a>
+            </div>
+
+            <div class="mb-2">
+              <h6 class="font-weight-bold mb-1">Embedded Systems Intern</h6>
+              <small class="text-muted d-block mb-2"><i class="fa fa-building mr-1"></i> R Sun Technology, Madurai | <i class="fa fa-calendar mr-1"></i> Jul 2025 - Aug 2025</small>
+              <p class="text-muted small mb-0">Developed and debugged embedded C programs for microcontroller-based applications. Contributed to group projects including a Smart Parking System (using Wokwi simulation, ultrasonic sensors, and 16x2 LCD) and an Automated Dustbin.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-lg-4 mb-4">
+          
+          <div class="fancy-card animated-card delay-4 mb-4 p-4">
+            <h4 class="font-weight-bold mb-3 pb-2 border-bottom color-skills">Technical Skills</h4>
+            
+            <div class="mb-3">
+              <span class="d-block font-weight-bold text-muted small mb-1">Languages</span>
+              <span class="badge badge-light border mr-1">C</span>
+              <span class="badge badge-light border mr-1">C++</span>
+              <span class="badge badge-light border mr-1">Java</span>
+              <span class="badge badge-light border mr-1">Python</span>
+            </div>
+            
+            <div class="mb-3">
+              <span class="d-block font-weight-bold text-muted small mb-1">Core Concepts</span>
+              <span class="badge badge-light border mr-1">DSA</span>
+              <span class="badge badge-light border mr-1">OOPs</span>
+              <span class="badge badge-light border mr-1">OS Fundamentals</span>
+            </div>
+            
+            <div class="mb-1">
+              <span class="d-block font-weight-bold text-muted small mb-1">Tools & Platforms</span>
+              <span class="badge badge-light border mr-1">NS-3</span>
+              <span class="badge badge-light border mr-1">Linux/Ubuntu</span>
+              <span class="badge badge-light border mr-1">Git</span>
+              <span class="badge badge-light border mr-1">MATLAB</span>
+            </div>
+          </div>
+
+          <div class="fancy-card animated-card delay-5 p-4">
+            <h4 class="font-weight-bold mb-3 pb-2 border-bottom color-connect">Connect</h4>
+            
+            <ul class="list-unstyled mb-4">
+              <li class="mb-3 d-flex align-items-center">
+                <i class="fa fa-envelope text-primary" style="width: 25px;"></i>
+                <span class="text-muted small font-weight-bold">hareshkumarks616@gmail.com</span>
+              </li>
+              <li class="mb-3 d-flex align-items-center">
+                <i class="fa fa-map-marker text-primary" style="width: 25px;"></i>
+                <span class="text-muted small font-weight-bold">Srivilliputhur, Tamil Nadu</span>
+              </li>
+            </ul>
+
+            <div class="d-flex justify-content-between">
+              <a href="https://www.linkedin.com/in/hareshkumar-k-s-654943298" target="_blank" class="btn btn-outline-secondary rounded-circle shadow-sm d-flex justify-content-center align-items-center" style="width: 50px; height: 50px;">
+                <i class="fa fa-linkedin" style="font-size: 1.5rem;"></i>
+              </a>
+              <a href="https://github.com/hareshkumarks616-bit" target="_blank" class="btn btn-outline-secondary rounded-circle shadow-sm d-flex justify-content-center align-items-center" style="width: 50px; height: 50px;">
+                <i class="fa fa-github" style="font-size: 1.5rem;"></i>
+              </a>
+              <a href="https://www.instagram.com/haresh_3629/" target="_blank" class="btn btn-outline-secondary rounded-circle shadow-sm d-flex justify-content-center align-items-center" style="width: 50px; height: 50px;">
+                <i class="fa fa-instagram" style="font-size: 1.5rem;"></i>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

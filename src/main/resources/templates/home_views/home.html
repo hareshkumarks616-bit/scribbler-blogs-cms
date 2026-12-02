@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="sub_page bg-light">
+
+  <div class="hero_area">
+    <div class="bg-box" style="height: 80px;">
+      <img th:src="@{/images/nav-bg-1.jpg}" alt="">
+    </div>
+    <header th:replace="~{fragments/header :: header}"></header>
+  </div>
+
+  <section class="about_section layout_padding bg-light">
+    <div class="container-fluid" style="max-width: 1400px;">
+      <div class="row">
+
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="fancy-card sticky-top" style="top: 100px;">
+            <h5 class="font-weight-bold mb-3 pb-2 border-bottom" style="color: #00d2ff;">Tech Glossary</h5>
+            <div class="mb-3">
+              <strong class="d-block" style="color: #ffbe33;">API</strong>
+              <small class="text-muted">Application Programming Interface. A set of rules allowing software to communicate.</small>
+            </div>
+            <div class="mb-3">
+              <strong class="d-block" style="color: #ffbe33;">Refactoring</strong>
+              <small class="text-muted">Restructuring existing code without changing its external behavior to improve readability.</small>
+            </div>
+            <div class="mb-1">
+              <strong class="d-block" style="color: #ffbe33;">Latency</strong>
+              <small class="text-muted">The time it takes for data to pass from one point on a network to another.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+            <h3 class="font-weight-bold mb-0" style="font-size: 1.5rem; color: #00d2ff;">Recent Posts</h3>
+            
+            <div class="dropdown">
+              <button class="btn btn-light rounded-circle shadow-sm px-3 py-2" type="button" id="feedSettings"
+                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="border: 1px solid #dee2e6;">
+                <i class="fa fa-ellipsis-v"></i>
+              </button>
+
+              <div class="dropdown-menu dropdown-menu-right shadow-lg border-0" aria-labelledby="feedSettings"
+                style="min-width: 250px; border-radius: 10px;">
+
+                <form method="get" action="/" class="px-3 py-2">
+                  <div class="form-group mb-3">
+                    <label class="small font-weight-bold text-muted text-uppercase mb-1">Sort Feed By:</label>
+                    <select class="form-control form-control-sm tech-input" name="sortBy" onchange="this.form.submit()">
+                      <option value="createdAt" th:selected="${param.sortBy == null or param.sortBy[0] == 'createdAt'}">Created Date</option>
+                      <option value="updatedAt" th:selected="${param.sortBy != null and param.sortBy[0] == 'updatedAt'}">Updated Date</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group mb-2">
+                    <label class="small font-weight-bold text-muted text-uppercase mb-1">Posts Per Page:</label>
+                    <select class="form-control form-control-sm tech-input" name="size" onchange="this.form.submit()">
+                      <option value="2" th:selected="${param.size == null or param.size[0] == '2'}">2 Posts</option>
+                      <option value="4" th:selected="${param.size != null and param.size[0] == '4'}">4 Posts</option>
+                      <option value="6" th:selected="${param.size != null and param.size[0] == '6'}">6 Posts</option>
+                      <option value="8" th:selected="${param.size != null and param.size[0] == '8'}">8 Posts</option>
+                    </select>
+                  </div>
+                </form>
+
+                <div sec:authorize="isAuthenticated()">
+                  <div class="dropdown-divider"></div>
+                  <a class="dropdown-item d-flex justify-content-between align-items-center py-2" th:href="@{/add_post}">
+                    <span class="font-weight-bold small text-uppercase" style="color: #ffbe33;">Create Publication</span>
+                    <i class="fa fa-pencil-square-o"></i>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <div th:each="post : ${posts}">
+            <div class="fancy-card">
+              <h3><a th:href="@{/post/{id}(id=${post.id})}" th:text="${post.title}">Title</a></h3>
+              <span class="post-meta-data"
+                th:text="'By ' + ${post.account.firstname} + ' | Created: ' + ${#temporals.format(post.createdAt, 'MMM dd, yyyy')}"></span>
+              <div class="text-muted text-break" th:utext="${post.body}"></div>
+            </div>
+          </div>
+
+          <nav th:if="${posts.totalPages > 1}" class="mt-5" aria-label="Page navigation">
+            <div class="d-flex flex-column align-items-center">
+              <ul class="pagination shadow-sm mb-3" style="border-radius: 50px; overflow: hidden;">
+                <li class="page-item" th:classappend="${posts.first} ? 'disabled'">
+                  <a class="page-link border-0" th:href="@{/(page=${posts.number}, size=${param.size}, sortBy=${param.sortBy})}">&laquo;</a>
+                </li>
+                <li class="page-item" th:each="i : ${#numbers.sequence(1, posts.totalPages)}"
+                  th:if="${i == 1 or i == posts.totalPages or (i >= posts.number and i <= posts.number + 2)}"
+                  th:classappend="${i == posts.number + 1} ? 'active'">
+                  <a class="page-link border-0" th:href="@{/(page=${i}, size=${param.size}, sortBy=${param.sortBy})}" th:text="${i}">1</a>
+                </li>
+                <li class="page-item" th:classappend="${posts.last} ? 'disabled'">
+                  <a class="page-link border-0" th:href="@{/(page=${posts.number + 2}, size=${param.size}, sortBy=${param.sortBy})}">&raquo;</a>
+                </li>
+              </ul>
+
+              <form class="form-inline" method="get" action="/">
+                <span class="text-muted mr-2 small">Jump to:</span>
+                <select class="form-control form-control-sm border-0 shadow-sm tech-input" name="page" onchange="this.form.submit()">
+                  <option th:each="i : ${#numbers.sequence(1, posts.totalPages)}" th:value="${i}" th:text="'Page ' + ${i}" th:selected="${i == posts.number + 1}"></option>
+                </select>
+                <input type="hidden" name="size" th:value="${param.size}" />
+                <input type="hidden" name="sortBy" th:value="${param.sortBy}" />
+              </form>
+            </div>
+          </nav>
+        </div>
+
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="fancy-card sticky-top" style="top: 100px;">
+            <h5 class="font-weight-bold mb-3 pb-2 border-bottom" style="color: #00d2ff;">Innovator Insights</h5>
+
+            <blockquote class="blockquote small mb-4">
+              <p class="mb-1 text-muted">"The science of today is the technology of tomorrow."</p>
+              <footer class="blockquote-footer" style="color: #ffbe33;">Edward Teller</footer>
+            </blockquote>
+            <blockquote class="blockquote small mb-4">
+              <p class="mb-1 text-muted">"Innovation distinguishes between a leader and a follower."</p>
+              <footer class="blockquote-footer" style="color: #ffbe33;">Steve Jobs</footer>
+            </blockquote>
+            <blockquote class="blockquote small mb-0">
+              <p class="mb-1 text-muted">"I have not failed. I've just found 10,000 ways that won't work."</p>
+              <footer class="blockquote-footer" style="color: #ffbe33;">Thomas Edison</footer>
+            </blockquote>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>

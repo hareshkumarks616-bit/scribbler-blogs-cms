@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <style>
+    .ck-editor__editable_inline {
+      min-height: 300px;
+      border-bottom-left-radius: 8px !important;
+      border-bottom-right-radius: 8px !important;
+    }
+    .ck-toolbar {
+      border-top-left-radius: 8px !important;
+      border-top-right-radius: 8px !important;
+    }
+  </style>
+</head>
+
+<script src="https://cdn.ckeditor.com/ckeditor5/41.2.1/classic/ckeditor.js"></script>
+
+<body class="sub_page bg-light">
+
+  <div class="hero_area">
+    <div class="bg-box" style="height: 80px;">
+      <img th:src="@{/images/nav-bg-1.jpg}" alt="">
+    </div>
+    <header th:replace="~{fragments/header :: header}"></header>
+  </div>
+
+  <section class="container py-5 mt-4">
+    <div class="auth-card fancy-card mx-auto" style="max-width: 900px; padding: 40px;">
+      
+      <div class="mb-4 border-bottom pb-3">
+        <h2 class="font-weight-bold">Create Publication</h2>
+        <p class="text-muted mb-0">Draft a new post for your feed.</p>
+      </div>
+
+      <form th:action="@{/post/add}" th:object="${post}" method="post">
+
+        <div class="form-group mb-4">
+          <label class="font-weight-bold text-muted small text-uppercase">Headline Title</label>
+          <input th:field="*{title}" type="text" class="form-control tech-input" style="font-size: 1.2rem; font-weight: bold;" placeholder="Enter an engaging title..." required/>
+          <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="text-danger small mt-1 mb-0">Title Error</p>
+        </div>
+
+        <div class="form-group mb-4">
+          <label class="font-weight-bold text-muted small text-uppercase">Story Content</label>
+          <textarea th:field="*{body}" class="form-control"></textarea>
+          <p th:if="${#fields.hasErrors('body')}" th:errors="*{body}" class="text-danger small mt-1 mb-0">Body Error</p>
+        </div>
+
+        <div class="text-right mt-4">
+          <a th:href="@{/}" class="btn btn-light rounded-pill px-4 mr-2 font-weight-bold">Cancel</a>
+          <button type="submit" class="btn btn-dark rounded-pill px-5 shadow-sm font-weight-bold">Publish Post</button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+  
+  <script>
+    // ✅ FIXED: Thymeleaf makes the id="body". This correctly targets it.
+    ClassicEditor
+      .create(document.querySelector('#body'))
+      .catch(error => {
+        console.error("CKEditor Error:", error);
+      });
+  </script>
+
+</body>
+</html>

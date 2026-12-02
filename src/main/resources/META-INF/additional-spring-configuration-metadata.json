@@ -1,0 +1,27 @@
+{"properties": [
+  {
+    "name": "password.token.reset.timeout.minutes",
+    "type": "java.lang.String",
+    "description": "A description for 'password.token.reset.timeout.minutes'"
+  },
+  {
+    "name": "spring.mail.smtp.ssl.trust",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.mail.smtp.ssl.trust'"
+  },
+  {
+    "name": "mail.transport.protocol",
+    "type": "java.lang.String",
+    "description": "A description for 'mail.transport.protocol'"
+  },
+  {
+    "name": "site.domain",
+    "type": "java.lang.String",
+    "description": "A description for 'site.domain'"
+  },
+  {
+    "name": "app.photo.default",
+    "type": "java.lang.String",
+    "description": "A description for 'app.photo.default'"
+  }
+]}

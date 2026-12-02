@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="sub_page bg-light">
+  <div class="hero_area">
+    <div class="bg-box">
+      <img th:src="@{/images/nav-bg-1.jpg}" alt="">
+    </div>
+    <header th:replace="~{fragments/header :: header}"></header>
+  </div>
+
+  <section class="auth-wrapper py-5">
+    <div class="auth-card fancy-card" style="max-width: 650px;">
+      <h2 class="text-center mb-4 font-weight-bold" style="font-size: 2rem;">Initialize Profile</h2>
+      
+      <form action="#" th:action="@{/register}" th:object="${account}" method="post" enctype="multipart/form-data">
+        
+        <div class="row">
+          <div class="col-md-6 form-group mb-3">
+            <label class="font-weight-bold text-muted small text-uppercase">First Name</label>
+            <input id="firstname" type="text" th:field="*{firstname}" class="form-control tech-input" placeholder="First Name" required/>
+            <p th:if="${#fields.hasErrors('firstname')}" th:errors="*{firstname}" class="text-danger small mt-1 mb-0">Error</p>
+          </div>
+          <div class="col-md-6 form-group mb-3">
+            <label class="font-weight-bold text-muted small text-uppercase">Last Name</label>
+            <input id="lastname" type="text" th:field="*{lastname}" class="form-control tech-input" placeholder="Last Name" required />
+            <p th:if="${#fields.hasErrors('lastname')}" th:errors="*{lastname}" class="text-danger small mt-1 mb-0">Error</p>
+          </div>
+        </div>
+
+        <div class="form-group mb-3">
+          <label class="font-weight-bold text-muted small text-uppercase">Email Address</label>
+          <input id="email" name="email" type="email" th:field="*{email}" class="form-control tech-input" placeholder="developer@example.com" required />
+          <p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger small mt-1 mb-0">Error</p>
+        </div>
+
+        <div class="form-group mb-3">
+          <label class="font-weight-bold text-muted small text-uppercase">Secure Password</label>
+          <input id="password" type="password" th:field="*{password}" class="form-control tech-input" placeholder="••••••••" required/>
+          <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="text-danger small mt-1 mb-0">Error</p>
+        </div>
+
+        <div class="row">
+          <div class="col-md-4 form-group mb-3">
+            <label class="font-weight-bold text-muted small text-uppercase">Age</label>
+            <input id="age" type="number" th:field="*{age}" min="18" max="100" class="form-control tech-input" placeholder="18+" required/>
+            <p th:if="${#fields.hasErrors('age')}" th:errors="*{age}" class="text-danger small mt-1 mb-0">Error</p>
+          </div>
+          <div class="col-md-4 form-group mb-3">
+            <label class="font-weight-bold text-muted small text-uppercase">DOB</label>
+            <input id="date_of_birth" type="date" th:field="*{date_of_birth}" class="form-control tech-input" required/>
+            <p th:if="${#fields.hasErrors('date_of_birth')}" th:errors="*{date_of_birth}" class="text-danger small mt-1 mb-0">Error</p>
+          </div>
+          <div class="col-md-4 form-group mb-3">
+            <label class="font-weight-bold text-muted small text-uppercase">Gender</label>
+            <select id="gender" name="gender" th:field="*{gender}" class="form-control tech-input" style="height: auto;">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Others">Others</option>
+            </select>
+            <p th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" class="text-danger small mt-1 mb-0">Error</p>
+          </div>
+        </div>
+
+        <div class="form-group mt-2">
+          <label class="font-weight-bold text-muted small text-uppercase">Profile Avatar (Optional)</label>
+          <div class="custom-file">
+            <input type="file" class="custom-file-input" id="profileImage" name="file" accept="image/png, image/jpeg">
+            <label class="custom-file-label tech-input" for="profileImage" style="line-height: 1.8; color: #6c757d;">Select avatar...</label>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <button type="submit" class="btn btn-dark rounded-pill px-5 py-2 shadow-sm w-100">Register Identity</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.querySelector('.custom-file-input').addEventListener('change', function(e) {
+      var fileName = document.getElementById("profileImage").files[0].name;
+      var nextSibling = e.target.nextElementSibling;
+      nextSibling.innerText = fileName;
+    });
+  </script>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head}"></head>
+
+<body class="sub_page bg-light">
+
+  <div class="hero_area">
+    <div class="bg-box" style="height: 80px;">
+      <img th:src="@{/images/nav-bg-1.jpg}" alt="">
+    </div>
+    <header th:replace="~{fragments/header :: header}"></header>
+  </div>
+  
+    <section class="container py-5 mt-5">
+      <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <div>
+          <h2 class="font-weight-bold mb-0">System Control Panel</h2>
+          <p class="text-muted mb-0">Role-Based Access Dashboard</p>
+        </div>
+        <div class="text-right">
+          <div class="badge badge-dark px-3 py-2" style="font-size: 1.1rem;">
+            Total Identities: <span th:text="${#lists.size(accounts)}">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4" th:each="acc : ${accounts}">
+          <div class="fancy-card text-center h-100 d-flex flex-column">
+
+            <div class="mb-3">
+              <img th:if="${acc.photo != null}" th:src="@{'/images/profiles/' + ${acc.photo}}" alt="Avatar"
+                class="rounded-circle shadow-sm"
+                style="width: 100px; height: 100px; object-fit: cover; border: 3px solid #ffbe33;">
+              <img th:unless="${acc.photo != null}" th:src="@{/images/person.png}" alt="Default Avatar"
+                class="rounded-circle shadow-sm"
+                style="width: 100px; height: 100px; object-fit: cover; border: 3px solid #e9ecef;">
+            </div>
+
+            <h5 class="font-weight-bold mb-1" th:text="${acc.firstname + ' ' + acc.lastname}">Developer Name</h5>
+            <p class="text-muted small text-truncate mb-2" th:text="${acc.email}">email@domain.com</p>
+
+            <div class="mt-auto">
+              <span class="badge badge-pill badge-light border border-secondary text-secondary mb-3"
+                style="font-size: 0.75rem;">
+                <span th:text="${acc.role}">Role</span>
+              </span>
+
+              <a th:href="@{'/admin/edit-profile/' + ${acc.id}}"
+                class="btn btn-sm btn-outline-warning w-100 rounded-pill font-weight-bold text-dark">
+                Edit Identity
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+
+</html>
