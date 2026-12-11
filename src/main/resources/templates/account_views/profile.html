@@ -20,10 +20,10 @@
         </div>
 
         <div style="margin-top: -60px; position: relative; z-index: 2;">
-          <img th:if="${account.photo != null}"
-               th:src="${#strings.startsWith(account.photo, 'http')} ? ${account.photo} : @{'/images/profiles/' +${account.photo}}"
-               alt="Avatar" class="rounded-circle shadow"
-               style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #ffffff; background: #fff;">
+          <img th:if="${account.photo != null and !#strings.isEmpty(account.photo)}"
+            th:src="${#strings.startsWith(account.photo, 'http') ? account.photo : (#strings.startsWith(account.photo, '/') ? account.photo : (#strings.startsWith(account.photo, 'images/') ? '/' + account.photo : '/images/profiles/' + account.photo))}"
+            alt="Avatar" class="rounded-circle shadow"
+            style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #ffffff; background: #fff;">
 
           <th:block th:unless="${account.photo != null}">
 

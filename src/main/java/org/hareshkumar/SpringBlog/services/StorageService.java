@@ -40,8 +40,13 @@ public class StorageService {
                 .build();
 
         s3Client.putObject(request, RequestBody.fromInputStream(file.getInputStream(), file.getSize()));
-
+        
         // Returns full public URL: https://<ref>.supabase.co/storage/v1/object/public/<bucket>/<key>
-        return publicUrl + "/" + bucket + "/" + key;
+        //return publicUrl + "/" + bucket + "/" + key;
+
+        String cleanPublicUrl = publicUrl.replaceAll("/+$", "");
+        
+        return cleanPublicUrl + "/" + bucket + "/" + key;
+        
     }
 }

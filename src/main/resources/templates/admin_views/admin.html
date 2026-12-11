@@ -30,13 +30,16 @@
           <div class="fancy-card text-center h-100 d-flex flex-column">
 
             <div class="mb-3">
-              <img th:if="${acc.photo != null}" th:src="@{'/images/profiles/' + ${acc.photo}}" alt="Avatar"
-                class="rounded-circle shadow-sm"
-                style="width: 100px; height: 100px; object-fit: cover; border: 3px solid #ffbe33;">
-              <img th:unless="${acc.photo != null}" th:src="@{/images/person.png}" alt="Default Avatar"
-                class="rounded-circle shadow-sm"
-                style="width: 100px; height: 100px; object-fit: cover; border: 3px solid #e9ecef;">
-            </div>
+           <img th:if="${acc.photo != null and !#strings.isEmpty(acc.photo)}"
+             th:src="${#strings.startsWith(acc.photo, 'http') ? acc.photo : (#strings.startsWith(acc.photo, '/') ? acc.photo : (#strings.startsWith(acc.photo, 'images/') ? '/' + acc.photo : '/images/profiles/' + acc.photo))}"
+             alt="Avatar"
+             class="rounded-circle shadow-sm"
+             style="width: 100px; height: 100px; object-fit: cover; border: 3px solid #ffbe33;">
+           <img th:unless="${acc.photo != null and !#strings.isEmpty(acc.photo)}"
+             th:src="@{/images/person.png}" alt="Default Avatar"
+             class="rounded-circle shadow-sm"
+             style="width: 100px; height: 100px; object-fit: cover; border: 3px solid #e9ecef;">
+         </div>
 
             <h5 class="font-weight-bold mb-1" th:text="${acc.firstname + ' ' + acc.lastname}">Developer Name</h5>
             <p class="text-muted small text-truncate mb-2" th:text="${acc.email}">email@domain.com</p>
