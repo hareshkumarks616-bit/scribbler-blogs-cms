@@ -27,7 +27,7 @@
 
           <th:block th:unless="${account.photo != null}">
 
-            <img sec:authorize="hasRole('ADMIN')" th:src="@{/images/profiles/admin.png}" alt="Admin Avatar"
+            <img sec:authorize="hasRole('ADMIN')" th:src="@{/images/profiles/person.png}" alt="Admin Avatar"
               class="rounded-circle shadow"
               style="width: 120px; height: 120px; object-fit: cover; border: 4px solid #ffffff; background: #fff;">
 

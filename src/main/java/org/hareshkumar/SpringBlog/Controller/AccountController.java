@@ -111,35 +111,58 @@ public class AccountController {
     @PostMapping("/profile")
     @PreAuthorize("isAuthenticated()")
     public String post_profile(@Valid @ModelAttribute Account account, BindingResult bindingResult,
-            Principal principal) {
-        if (bindingResult.hasErrors()) {
+            Principal principal, HttpServletRequest request, RedirectAttributes attributes) {
+
+        Optional<Account> loggedInOpt = accountService.findOneByEmail(principal.getName());
+        if (loggedInOpt.isEmpty()) {
+            return "redirect:/?error";
+        }
+
+        Account loggedIn = loggedInOpt.get();
+        boolean isAdmin = request.isUserInRole("ROLE_ADMIN");
+
+        // Admin can edit any profile from /admin; standard users can only edit themselves
+        Account targetAccount = (isAdmin && account.getId() != null)
+                ? accountRepository.findById(account.getId()).orElse(loggedIn)
+                : loggedIn;
+
+        // Allow blank password ("leave blank to keep current") without failing @NotEmpty
+        boolean passwordBlank = (account.getPassword() == null || account.getPassword().isBlank());
+        boolean hasRealErrors = bindingResult.getFieldErrors().stream()
+                .anyMatch(err -> !(passwordBlank && "password".equals(err.getField())));
+
+        if (hasRealErrors) {
+            // Preserve the existing avatar URL if validation fails on another field
+            account.setPhoto(targetAccount.getPhoto());
             return "account_views/profile";
         }
 
-        String authUser = "email";
-        if (principal != null) {
-            authUser = principal.getName();
+        boolean emailChanged = !targetAccount.getEmail().equalsIgnoreCase(account.getEmail());
+
+        targetAccount.setFirstname(account.getFirstname());
+        targetAccount.setLastname(account.getLastname());
+        targetAccount.setEmail(account.getEmail());
+        targetAccount.setAge(account.getAge());
+        targetAccount.setDate_of_birth(account.getDate_of_birth());
+        targetAccount.setGender(account.getGender());
+
+        if (!passwordBlank) {
+            targetAccount.setPassword(passwordEncoder.encode(account.getPassword()));
         }
 
-        Optional<Account> optionalAccount = accountService.findOneByEmail(authUser);
-        if (optionalAccount.isPresent()) {
-            Account account_by_id = accountService.findById(account.getId()).get();
-            account_by_id.setAge(account.getAge());
-            account_by_id.setDate_of_birth(account.getDate_of_birth());
-            account_by_id.setFirstname(account.getFirstname());
-            account_by_id.setGender(account.getGender());
-            account_by_id.setLastname(account.getLastname());
-            account_by_id.setPassword(passwordEncoder.encode(account.getPassword()));
+        // Save via accountRepository (NOT accountService.save) to avoid double-encoding
+        // the password or overwriting ROLE_ADMIN with ROLE_USER
+        accountRepository.save(targetAccount);
 
-            accountService.save(account_by_id);
-
-            // Note: This forces the user to log back in.
+        boolean editingSelf = targetAccount.getId().equals(loggedIn.getId());
+        if (editingSelf && (!passwordBlank || emailChanged)) {
             SecurityContextHolder.clearContext();
-
-            return "redirect:/";
-        } else {
-            return "redirect:/?error";
+            attributes.addFlashAttribute("message", "Credentials updated! Please log in again.");
+            return "redirect:/login";
         }
+
+        attributes.addFlashAttribute("message", "Profile updated successfully!");
+        return editingSelf ? "redirect:/profile" : "redirect:/admin/edit-profile/" + targetAccount.getId();
     }
 
     // ... inside your controller class ...
