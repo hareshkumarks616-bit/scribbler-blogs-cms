@@ -19,10 +19,9 @@ RUN addgroup -S spring && adduser -S spring -G spring
 
 COPY --from=build /app/extracted ./
 
-# Project Leyden AOT training run (uses in-memory H2 & dummy mail so no live secrets are needed at build time)
+# Project Leyden AOT training run (heap pinned to 384m to match Render's 512MB runtime container)
 RUN java \
-  -XX:+UseContainerSupport \
-  -XX:MaxRAMPercentage=75.0 \
+  -Xmx384m \
   -XX:+UseCompactObjectHeaders \
   -XX:+UseSerialGC \
   -XX:AOTCacheOutput=app.aot \
@@ -31,7 +30,9 @@ RUN java \
   -Dspring.flyway.enabled=false \
   -Dspring.mail.username=aot@example.com \
   -Dspring.mail.password=aot-dummy \
-  -jar *.jar
+  -Dlogging.file.name= \
+  -jar SpringStarter-0.0.1-SNAPSHOT.jar || true; \
+  test -s app.aot
 
 RUN chown -R spring:spring /app
 USER spring:spring
@@ -39,11 +40,10 @@ USER spring:spring
 EXPOSE 8080
 
 # Production launch: Java 25 Compact Object Headers + Leyden AOT Cache
-ENTRYPOINT ["sh", "-c", "exec java \
-  -XX:+UseContainerSupport \
-  -XX:MaxRAMPercentage=75.0 \
-  -XX:+UseCompactObjectHeaders \
-  -XX:+UseSerialGC \
-  -XX:AOTCache=app.aot \
-  -Djava.security.egd=file:/dev/./urandom \
-  -jar *.jar"]
+ENTRYPOINT ["java", \
+  "-Xmx384m", \
+  "-XX:+UseCompactObjectHeaders", \
+  "-XX:+UseSerialGC", \
+  "-XX:AOTCache=app.aot", \
+  "-Djava.security.egd=file:/dev/./urandom", \
+  "-jar", "SpringStarter-0.0.1-SNAPSHOT.jar"]
