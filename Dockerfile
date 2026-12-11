@@ -1,5 +1,5 @@
-# Stage 1: Build with Maven
-FROM maven:3.9.9-eclipse-temurin-17-alpine AS build
+# Stage 1: Build with Maven on Java 25
+FROM maven:3.9.11-eclipse-temurin-25 AS build
 WORKDIR /app
 
 COPY pom.xml .
@@ -8,22 +8,42 @@ RUN mvn dependency:go-offline -B
 COPY src ./src
 RUN mvn clean package -DskipTests -B
 
-# Stage 2: Minimal JRE Runtime
-FROM eclipse-temurin:17-jre-alpine
+# Extract executable JAR into AOT-friendly layout
+RUN java -Djarmode=tools -jar target/*.jar extract --destination extracted
+
+# Stage 2: Minimal Java 25 JRE Runtime + Project Leyden AOT Training
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 
-# Create non-root user for security
 RUN addgroup -S spring && adduser -S spring -G spring
-USER spring:spring
 
-COPY --from=build /app/target/*.jar app.jar
+COPY --from=build /app/extracted ./
+
+# Project Leyden AOT training run (uses in-memory H2 & dummy mail so no live secrets are needed at build time)
+RUN java \
+  -XX:+UseContainerSupport \
+  -XX:MaxRAMPercentage=75.0 \
+  -XX:+UseCompactObjectHeaders \
+  -XX:+UseSerialGC \
+  -XX:AOTCacheOutput=app.aot \
+  -Dspring.context.exit=onRefresh \
+  -Dspring.datasource.url=jdbc:h2:mem:aotdb \
+  -Dspring.flyway.enabled=false \
+  -Dspring.mail.username=aot@example.com \
+  -Dspring.mail.password=aot-dummy \
+  -jar *.jar
+
+RUN chown -R spring:spring /app
+USER spring:spring
 
 EXPOSE 8080
 
-# JVM tuning for 512MB RAM containers
-ENTRYPOINT ["java", \
-  "-XX:+UseContainerSupport", \
-  "-XX:MaxRAMPercentage=75.0", \
-  "-XX:+UseSerialGC", \
-  "-Djava.security.egd=file:/dev/./urandom", \
-  "-jar", "app.jar"]
+# Production launch: Java 25 Compact Object Headers + Leyden AOT Cache
+ENTRYPOINT ["sh", "-c", "exec java \
+  -XX:+UseContainerSupport \
+  -XX:MaxRAMPercentage=75.0 \
+  -XX:+UseCompactObjectHeaders \
+  -XX:+UseSerialGC \
+  -XX:AOTCache=app.aot \
+  -Djava.security.egd=file:/dev/./urandom \
+  -jar *.jar"]

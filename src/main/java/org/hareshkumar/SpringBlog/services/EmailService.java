@@ -2,11 +2,12 @@ package org.hareshkumar.SpringBlog.services;
 
 import java.util.List;
 import java.util.Map;
+import jakarta.mail.internet.MimeMessage;
 import org.hareshkumar.SpringBlog.util.email.EmailDetails;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -27,14 +28,14 @@ public class EmailService {
     }
 
     public boolean sendSimpleEmail(EmailDetails details) {
-        // Production (Render): Use Brevo HTTPS API (Port 443)
+        // Production (Render): Use Brevo HTTPS API with HTML content
         if (brevoApiKey != null && !brevoApiKey.isBlank()) {
             try {
                 Map<String, Object> body = Map.of(
                     "sender", Map.of("name", "Scribbler", "email", senderEmail),
                     "to", List.of(Map.of("email", details.getRecipient())),
                     "subject", details.getSubject(),
-                    "textContent", details.getMsgBody()
+                    "htmlContent", details.getMsgBody()
                 );
 
                 restClient.post()
@@ -52,14 +53,15 @@ public class EmailService {
             }
         }
 
-        // Local Dev Fallback: Use Gmail SMTP
+        // Local Dev Fallback: Use Gmail SMTP with HTML enabled
         try {
-            SimpleMailMessage mailMessage = new SimpleMailMessage();
-            mailMessage.setFrom(senderEmail);
-            mailMessage.setTo(details.getRecipient());
-            mailMessage.setText(details.getMsgBody());
-            mailMessage.setSubject(details.getSubject());
-            javaMailSender.send(mailMessage);
+            MimeMessage mimeMessage = javaMailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, "utf-8");
+            helper.setFrom(senderEmail);
+            helper.setTo(details.getRecipient());
+            helper.setSubject(details.getSubject());
+            helper.setText(details.getMsgBody(), true);
+            javaMailSender.send(mimeMessage);
             return true;
         } catch (Exception e) {
             e.printStackTrace();

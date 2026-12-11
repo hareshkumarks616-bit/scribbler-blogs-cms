@@ -1,28 +1,43 @@
 package org.hareshkumar.SpringBlog.Controller;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.hareshkumar.SpringBlog.dto.PostResponseDto;
 import org.hareshkumar.SpringBlog.services.PostService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/posts")
+@Tag(name = "Posts API", description = "Public read-only REST endpoints for Scribbler posts")
 public class HomeRestController {
 
-    @SuppressWarnings("unused")
     private final PostService postService;
-        Logger logger = LoggerFactory.getLogger(HomeRestController.class);
 
-    HomeRestController(PostService postService) {
+    public HomeRestController(PostService postService) {
         this.postService = postService;
     }
 
-    @GetMapping("/")
-    public String home() {
-        logger.debug("This is a Test error log");
-        return "sample response";
+    @GetMapping
+    @Operation(summary = "List paginated blog posts")
+    public Page<PostResponseDto> getPosts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "createdAt") String sortBy) {
+        return postService
+                .findAll(PageRequest.of(page, size, Sort.by(sortBy).descending()))
+                .map(PostResponseDto::from);
     }
 
+    @GetMapping("/{id}")
+    @Operation(summary = "Get a single post by ID")
+    public ResponseEntity<PostResponseDto> getPostById(@PathVariable Long id) {
+        return postService.getById(id)
+                .map(PostResponseDto::from)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 }

@@ -23,5 +23,60 @@
     "name": "app.photo.default",
     "type": "java.lang.String",
     "description": "A description for 'app.photo.default'"
+  },
+  {
+    "name": "storage.s3.endpoint",
+    "type": "java.lang.String",
+    "description": "A description for 'storage.s3.endpoint'"
+  },
+  {
+    "name": "storage.s3.region",
+    "type": "java.lang.String",
+    "description": "A description for 'storage.s3.region'"
+  },
+  {
+    "name": "storage.s3.access-key",
+    "type": "java.lang.String",
+    "description": "A description for 'storage.s3.access-key'"
+  },
+  {
+    "name": "storage.s3.bucket",
+    "type": "java.lang.String",
+    "description": "A description for 'storage.s3.bucket'"
+  },
+  {
+    "name": "storage.s3.bucket",
+    "type": "java.lang.String",
+    "description": "A description for 'storage.s3.bucket'"
+  },
+  {
+    "name": "storage.s3.public-url",
+    "type": "java.lang.String",
+    "description": "A description for 'storage.s3.public-url'"
+  },
+  {
+    "name": "storage.s3.secret-key",
+    "type": "java.lang.String",
+    "description": "A description for 'storage.s3.secret-key'"
+  },
+  {
+    "name": "brevo.api.key",
+    "type": "java.lang.String",
+    "description": "A description for 'brevo.api.key'"
+  },
+  {
+    "name": "spring.h2.console.enabled",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.h2.console.enabled'"
+  },
+  {
+    "name": "spring.h2.console.path",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.h2.console.path'"
+  },
+  {
+    "name": "spring.h2.console.settings.web-allow-others",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.h2.console.settings.web-allow-others'"
   }
 ]}
